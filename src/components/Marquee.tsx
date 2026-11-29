@@ -60,13 +60,13 @@ export default function Marquee({
             href={`/proyectos/${item.id}`}
             tabIndex={hidden || idx >= items.length ? -1 : 0}
             aria-label={`Ver proyecto ${item.title}`}
-            className="group relative block aspect-[3/2] w-[72vw] cursor-pointer sm:w-[48vw] lg:w-[40vw] overflow-hidden rounded-3xl text-left focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="group relative block aspect-[3/2] w-[72vw] cursor-pointer sm:w-[48vw] lg:w-[32vw] overflow-hidden rounded-3xl text-left focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             <SafeImage
               src={item.cover.src}
               alt={hidden || idx >= items.length ? "" : item.cover.alt}
               fill
-              sizes="(min-width: 1024px) 40vw, (min-width: 640px) 48vw, 72vw"
+              sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 72vw"
               className="object-cover"
             />
             <span className="absolute inset-0 flex items-center justify-center bg-[#2c3b2c]/75 p-4 text-center text-xl font-semibold text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 md:text-3xl">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import ProjectDetail from "@/components/ProjectDetail";
 import { allProjects, getProjectEntry } from "@/lib/projects";
@@ -32,10 +33,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function Page({ params }: Props) {
+/**
+ * Con cacheComponents, leer `params` es un dato que se conoce al pedir la página, así que debe ir dentro de
+ * <Suspense>. Así la estructura de la página se entrega al instante y el proyecto se rellena enseguida.
+ * (Los proyectos de generateStaticParams se generan en el build, por lo que en producción es inmediato.)
+ */
+async function ProjectContent({ params }: Props) {
   const { slug } = await params;
   const entry = getProjectEntry(slug);
   if (!entry) notFound();
 
   return <ProjectDetail project={entry.project} />;
+}
+
+export default function Page({ params }: Props) {
+  return (
+    <Suspense fallback={null}>
+      <ProjectContent params={params} />
+    </Suspense>
+  );
 }
