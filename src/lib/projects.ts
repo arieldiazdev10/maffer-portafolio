@@ -3,7 +3,8 @@
  *
  * Cada proyecto tiene:
  *  - cover: la imagen que aparece en el carrusel
- *  - gallery: las imágenes de la página de detalle, de arriba abajo (la primera va grande; puede haber las que quieras)
+ *  - gallery: las imágenes de la página de detalle, de arriba abajo (la primera va grande; puede haber las que quieras).
+ *    Si son 4 o 5 imágenes, la 2 y la 3 van una junto a la otra; en cualquier otro caso, cada una va sola.
  *  - title / category / description: los textos de la página de detalle (description = un párrafo por elemento)
  *  - accent (opcional): color del título en la página de detalle
  *
@@ -37,33 +38,33 @@ function gallery(folder: string, files: string[], name: string): ProjectImage[] 
 export const editorial: Project[] = [
   {
     id: "bestiario",
-    title: "Pequeños aventureros",
+    title: "Bestiario",
     category: "Diseño editorial",
     cover: { src: "/images/editorial/bestiario.png", alt: "Portada del proyecto Pequeños aventureros" },
-    gallery: gallery("/images", ["coming-soon.png"], "Bestiario"),
+    gallery: gallery("/images/editorial/bestiario", ["bestiario1.png", "bestiario2.png", "bestiario3.png"], "Bestiario"),
     accent: "#8a9a4b",
     description: [
-      "¡Algo extraordinario está por venir!",
+      "Pequeños Aventureros es un bestiario infantil que acerca a los niños al mundo animal a través de la ilustración, la narración y el juego. Desarrollé un sistema de cartas ilustradas e intercambiables que permite crear historias y mundos únicos, estimulando la imaginación y curiosidad.",
     ],
   },
   {
     id: "cartas",
-    title: "Lovy Dovy",
+    title: "Lovy-Dovy",
     category: "Diseño editorial",
     cover: { src: "/images/editorial/cartas.png", alt: "Portada del proyecto Lovy Dovy" },
-    gallery: gallery("/images", ["coming-soon.png"], "Lovy Dovy"),
+    gallery: gallery("/images/editorial/cartas", ["cartas1.png", "cartas2.png", "cartas3.png"], "Lovy-Dovy"),
     description: [
-      "¡Algo extraordinario está por venir!",
+      "Lovy-Dovy es un juego de cartas para parejas jóvenes que busca transformar las citas convencionales en experiencias divertidas y diferentes. Desarrollé doce cartas ilustradas con personajes románticos y divertidos, cada uno con una personalidad única, que invitan a descubrir, interactuar y conectar a través del juego.",
     ],
   },
   {
     id: "tomas",
-    title: "Las aventuras de Tomás",
+    title: "Tomás",
     category: "Diseño editorial",
     cover: { src: "/images/editorial/tomas.png", alt: "Portada del proyecto Tomás" },
-    gallery: gallery("/images", ["coming-soon.png"], "Las aventuras de Tomás"),
+    gallery: gallery("/images/editorial/tomas", ["tomas1.png", "tomas2.png", "tomas3.png", "tomas4.png"], "Tomás"),
     description: [
-      "¡Algo extraordinario está por venir!",
+      "Las Aventuras de Tomás es un libro infantil de temática católica dirigido a niños de 8 a 12 años. Desarrollé una historia ilustrada protagonizada por un gato que, a través de sus aventuras, transmite enseñanzas sobre la bondad, el amor y la misericordia, acercando a los pequeños a los valores cristianos de una manera entretenida y cercana.",
     ],
   },
   {
@@ -71,9 +72,9 @@ export const editorial: Project[] = [
     title: "Gusto a Gusto",
     category: "Diseño editorial",
     cover: { src: "/images/editorial/revista.png", alt: "Portada del proyecto Gusto a Gusto" },
-    gallery: gallery("/images", ["coming-soon.png"], "Gusto a Gusto"),
+    gallery: gallery("/images/editorial/revista", ["revista1.png", "revista2.png", "revista3.png"], "Gusto a Gusto"),
     description: [
-      "¡Algo extraordinario está por venir!",
+      "Este proyecto parte de la idea de convertir la gastronomía en una forma de descubrir el mundo. Esto a través de una propuesta más gourmet, diferentes culturas se encuentran en un mismo espacio para ofrecer una nueva experiencia que va más allá de la comida. La identidad se adapta a diferentes puntos de contacto para construir una experiencia coherente en cada interacción con el público.",
     ],
   },
 ];
@@ -101,9 +102,9 @@ export const branding: Project[] = [
     title: "Crea tu marca",
     category: "Branding",
     cover: { src: "/images/branding/marca.png", alt: "Portada del proyecto Crea tu marca" },
-    gallery: gallery("/images", ["coming-soon.png"], "Crea tu marca"),
+    gallery: gallery("/images/branding/marca", ["marca1.png", "marca2.png", "marca3.png"], "Crea tu marca"),
     description: [
-      "¡Algo extraordinario está por venir!",
+      "Como parte de mis prácticas laborales en el Centro ¡Supérate! Fundación Frech, desarrollé e impartí clases de identidad de marca para jóvenes de 16 a 17 años. A través de actividades prácticas y recursos creativos, transformé el aprendizaje del diseño en una experiencia dinámica que les permitió construir sus propias marcas desde cero.",
     ],
   },
   {
@@ -111,9 +112,9 @@ export const branding: Project[] = [
     title: "Metztil",
     category: "Branding",
     cover: { src: "/images/branding/metztil.png", alt: "Portada del proyecto Metztil" },
-    gallery: gallery("/images", ["coming-soon.png"], "Metztil"),
+    gallery: gallery("/images/branding/metztil", ["metztil1.png", "metztil2.png", "metztil3.png", "metztil4.png"], "Metztil"),
     description: [
-      "¡Algo extraordinario está por venir!",
+      "Proyecto desarrollado en colaboración con la Universidad Dr. José Matías Delgado y la Alcaldía de La Libertad Sur, enfocado en la creación de identidad visual para Metztil, una marca de productos artesanales. A partir de la historia y esencia del emprendimiento, desarrollé el nombre, logotipo y sistema cromático, integrando elementos gráficos que representan su proceso artesanal.",
     ],
   },
 ];
@@ -122,32 +123,32 @@ export const branding: Project[] = [
 export const applied: Project[] = [
   {
     id: "arroba",
-    title: "Arroba",
+    title: "Simbolo @",
     category: "Diseño aplicado",
     cover: { src: "/images/diseno-aplicado/arroba.png", alt: "Portada del proyecto Arroba" },
-    gallery: gallery("/images", ["coming-soon.png"], "Arroba"),
+    gallery: gallery("/images/diseno-aplicado/arroba", ["arroba1.png", "arroba2.png", "arroba3.png", "arroba4.png"], "Simbolo @"),
     description: [
-      "¡Algo extraordinario está por venir!",
+      "Proyecto de experimentación tipográfica a partir del símbolo arroba (@), explorando diferentes formas de transformarlo y darle nuevas expresiones visuales sin perder su esencia. Desarrollé diversas composiciones gráficas y propuestas cromáticas que juegan con su forma, personalidad y posibilidades creativas.",
     ],
   },
   {
     id: "ecolideres",
-    title: "Ecolíderes",
+    title: "Eco Líderes",
     category: "Diseño aplicado",
     cover: { src: "/images/diseno-aplicado/ecolideres.png", alt: "Portada del proyecto Ecolíderes" },
-    gallery: gallery("/images", ["coming-soon.png"], "Ecolíderes"),
+    gallery: gallery("/images/diseno-aplicado/ecolideres", ["ecolideres1.png", "ecolideres2.png", "ecolideres3.png"], "Eco Líderes"),
     description: [
-      "¡Algo extraordinario está por venir!",
+      "Eco Líderes es un proyecto digital en formato podcast que promueve la sostenibilidad, el ecodiseño y la responsabilidad social entre los jóvenes. Desarrollé la conceptualización y diseño gráfico de las portadas de dos episodios, creando propuestas visuales que comunican sus temáticas y mantienen una identidad coherente entre ambos contenidos.",
     ],
   },
   {
     id: "olimpiadas",
-    title: "Olimpiadas",
+    title: "Olimpiadas 2024",
     category: "Diseño aplicado",
     cover: { src: "/images/diseno-aplicado/olimpiadas.png", alt: "Portada del proyecto Olimpiadas" },
-    gallery: gallery("/images", ["coming-soon.png"], "Olimpiadas"),
+    gallery: gallery("/images/diseno-aplicado/olimpiadas", ["olimpiadas1.png", "olimpiadas2.png", "olimpiadas3.png", "olimpiadas4.png", "olimpiadas5.png"], "Olimpiadas"),
     description: [
-      "¡Algo extraordinario está por venir!",
+      "Sistema de señalética para las Olimpiadas 2024, inspirado en elementos representativos de la identidad cultural salvadoreña. A partir de una línea gráfica establecida, desarrollé señales informativas, preventivas e identificativas para orientar a los asistentes y facilitar la ubicación de diferentes espacios deportivos.",
     ],
   },
   {
@@ -165,7 +166,7 @@ export const applied: Project[] = [
     title: "Vino",
     category: "Diseño aplicado",
     cover: { src: "/images/diseno-aplicado/vino.png", alt: "Portada del proyecto Vino" },
-    gallery: gallery("/images", ["coming-soon.png"], "Vino"),
+    gallery: gallery("/images/diseno-aplicado/vino", ["vino1.png", "vino2.png", "vino3.png", "vino4.png"], "Vino"),
     description: [
       "¡Algo extraordinario está por venir!",
     ],
