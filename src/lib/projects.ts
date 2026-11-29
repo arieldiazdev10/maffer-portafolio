@@ -3,7 +3,8 @@
  *
  * Cada proyecto tiene:
  *  - cover: la imagen que aparece en el carrusel
- *  - gallery: las imágenes de la página de detalle, de arriba abajo (la primera va grande; puede haber las que quieras)
+ *  - gallery: las imágenes de la página de detalle, de arriba abajo (la primera va grande; puede haber las que quieras).
+ *    Si son 4 o 5 imágenes, la 2 y la 3 van una junto a la otra; en cualquier otro caso, cada una va sola.
  *  - title / category / description: los textos de la página de detalle (description = un párrafo por elemento)
  *  - accent (opcional): color del título en la página de detalle
  *
@@ -40,7 +41,7 @@ export const editorial: Project[] = [
     title: "Pequeños aventureros",
     category: "Diseño editorial",
     cover: { src: "/images/editorial/bestiario.png", alt: "Portada del proyecto Pequeños aventureros" },
-    gallery: gallery("/images", ["coming-soon.png"], "Bestiario"),
+    gallery: gallery("/images/editorial/bestiario", ["bestiario1.png", "bestiario2.png", "bestiario3.png"], "Bestiario"),
     accent: "#8a9a4b",
     description: [
       "¡Algo extraordinario está por venir!",
@@ -51,7 +52,7 @@ export const editorial: Project[] = [
     title: "Lovy Dovy",
     category: "Diseño editorial",
     cover: { src: "/images/editorial/cartas.png", alt: "Portada del proyecto Lovy Dovy" },
-    gallery: gallery("/images", ["coming-soon.png"], "Lovy Dovy"),
+    gallery: gallery("/images/editorial/cartas", ["cartas1.png", "cartas2.png", "cartas3.png"], "Lovy Dovy"),
     description: [
       "¡Algo extraordinario está por venir!",
     ],
@@ -61,7 +62,7 @@ export const editorial: Project[] = [
     title: "Las aventuras de Tomás",
     category: "Diseño editorial",
     cover: { src: "/images/editorial/tomas.png", alt: "Portada del proyecto Tomás" },
-    gallery: gallery("/images", ["coming-soon.png"], "Las aventuras de Tomás"),
+    gallery: gallery("/images/editorial/tomas", ["tomas1.png", "tomas2.png", "tomas3.png", "tomas4.png"], "Las aventuras de Tomás"),
     description: [
       "¡Algo extraordinario está por venir!",
     ],
@@ -71,7 +72,7 @@ export const editorial: Project[] = [
     title: "Gusto a Gusto",
     category: "Diseño editorial",
     cover: { src: "/images/editorial/revista.png", alt: "Portada del proyecto Gusto a Gusto" },
-    gallery: gallery("/images", ["coming-soon.png"], "Gusto a Gusto"),
+    gallery: gallery("/images/editorial/revista", ["revista1.png", "revista2.png", "revista3.png"], "Gusto a Gusto"),
     description: [
       "¡Algo extraordinario está por venir!",
     ],
@@ -101,7 +102,7 @@ export const branding: Project[] = [
     title: "Crea tu marca",
     category: "Branding",
     cover: { src: "/images/branding/marca.png", alt: "Portada del proyecto Crea tu marca" },
-    gallery: gallery("/images", ["coming-soon.png"], "Crea tu marca"),
+    gallery: gallery("/images/branding/marca", ["marca1.png", "marca2.png", "marca3.png"], "Crea tu marca"),
     description: [
       "¡Algo extraordinario está por venir!",
     ],
@@ -111,7 +112,7 @@ export const branding: Project[] = [
     title: "Metztil",
     category: "Branding",
     cover: { src: "/images/branding/metztil.png", alt: "Portada del proyecto Metztil" },
-    gallery: gallery("/images", ["coming-soon.png"], "Metztil"),
+    gallery: gallery("/images/branding/metztil", ["metztil1.png", "metztil2.png", "metztil3.png", "metztil4.png"], "Metztil"),
     description: [
       "¡Algo extraordinario está por venir!",
     ],
@@ -125,7 +126,7 @@ export const applied: Project[] = [
     title: "Arroba",
     category: "Diseño aplicado",
     cover: { src: "/images/diseno-aplicado/arroba.png", alt: "Portada del proyecto Arroba" },
-    gallery: gallery("/images", ["coming-soon.png"], "Arroba"),
+    gallery: gallery("/images/diseno-aplicado/arroba", ["arroba1.png", "arroba2.png", "arroba3.png", "arroba4.png"], "Arroba"),
     description: [
       "¡Algo extraordinario está por venir!",
     ],
@@ -135,7 +136,7 @@ export const applied: Project[] = [
     title: "Ecolíderes",
     category: "Diseño aplicado",
     cover: { src: "/images/diseno-aplicado/ecolideres.png", alt: "Portada del proyecto Ecolíderes" },
-    gallery: gallery("/images", ["coming-soon.png"], "Ecolíderes"),
+    gallery: gallery("/images/diseno-aplicado/ecolideres", ["ecolideres1.png", "ecolideres2.png", "ecolideres3.png"], "Ecolíderes"),
     description: [
       "¡Algo extraordinario está por venir!",
     ],
@@ -145,7 +146,7 @@ export const applied: Project[] = [
     title: "Olimpiadas",
     category: "Diseño aplicado",
     cover: { src: "/images/diseno-aplicado/olimpiadas.png", alt: "Portada del proyecto Olimpiadas" },
-    gallery: gallery("/images", ["coming-soon.png"], "Olimpiadas"),
+    gallery: gallery("/images/diseno-aplicado/olimpiadas", ["olimpiadas1.png", "olimpiadas2.png", "olimpiadas3.png", "olimpiadas4.png", "olimpiadas5.png"], "Olimpiadas"),
     description: [
       "¡Algo extraordinario está por venir!",
     ],
@@ -165,7 +166,7 @@ export const applied: Project[] = [
     title: "Vino",
     category: "Diseño aplicado",
     cover: { src: "/images/diseno-aplicado/vino.png", alt: "Portada del proyecto Vino" },
-    gallery: gallery("/images", ["coming-soon.png"], "Vino"),
+    gallery: gallery("/images/diseno-aplicado/vino", ["vino1.png", "vino2.png", "vino3.png", "vino4.png"], "Vino"),
     description: [
       "¡Algo extraordinario está por venir!",
     ],
