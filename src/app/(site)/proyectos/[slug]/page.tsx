@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import ProjectDetail from "@/components/ProjectDetail";
+import ScrollToTop from "@/components/ScrollToTop";
 import { allProjects, getProjectEntry } from "@/lib/projects";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -43,12 +44,19 @@ async function ProjectContent({ params }: Props) {
   const entry = getProjectEntry(slug);
   if (!entry) notFound();
 
-  return <ProjectDetail project={entry.project} />;
+  return (
+    <>
+      <ScrollToTop />
+      <ProjectDetail project={entry.project} />
+    </>
+  );
 }
 
+// El fallback es un <main> real que ocupa la pantalla: Next lleva el scroll al inicio de la página nueva
+// usando su primer elemento, y con un fallback vacío no lo encontraba (quedaba abajo del todo).
 export default function Page({ params }: Props) {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<main aria-busy className="min-h-svh" />}>
       <ProjectContent params={params} />
     </Suspense>
   );
