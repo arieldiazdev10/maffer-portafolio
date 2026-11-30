@@ -29,10 +29,10 @@ export const assets = {
   // Abanico de la página principal. `slug` es el id del proyecto en lib/projects.ts: al hacer clic lleva a su página.
   projects: [
     { src: "/images/proyectos/metzin.png", alt: "Proyecto Metzin", slug: "metztil" },
-    { src: "/images/proyectos/epicuria.png", alt: "Proyecto Epicuria", label: "Epicuria", slug: "epicura" },
+    { src: "/images/proyectos/epicuria.png", alt: "Proyecto Epicuria", slug: "epicura" },
     { src: "/images/proyectos/aventureros.png", alt: "Proyecto Pequeños aventureros", slug: "bestiario" },
     { src: "/images/proyectos/mono-rosa.png", alt: "Proyecto del moño rosa", slug: "cartas" },
     { src: "/images/proyectos/lideres.png", alt: "Proyecto Líderes", slug: "ecolideres" },
-    { src: "/images/proyectos/arroba.png", alt: "Proyecto arroba", label: "arroba", slug: "arroba" },
-  ] as { src: string; alt: string; label?: string; slug?: string }[],
+    { src: "/images/proyectos/arroba.png", alt: "Proyecto arroba", slug: "arroba" },
+  ] as { src: string; alt: string; slug?: string }[],
 };
