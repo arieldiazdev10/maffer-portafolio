@@ -6,7 +6,7 @@ const DEFAULT_ACCENT = "#e84545";
 
 /**
  * Página de detalle de un proyecto: título, categoría y texto arriba, y las imágenes apiladas debajo.
- * La primera imagen va sola y grande; las demás van sobre tarjetas color crema.
+ * Las imágenes van sin fondo ni marco, una debajo de otra.
  * Con 4 o 5 imágenes, la 2 y la 3 comparten fila.
  */
 export default function ProjectDetail({ project }: { project: Project }) {
@@ -39,7 +39,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
         {cover && (
           <li>
             <Reveal>
-              <div className="overflow-hidden rounded-3xl">
+              <div>
                 <SafeImage
                   src={cover.src}
                   alt={cover.alt}
@@ -59,7 +59,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
           <li>
             <div className="grid grid-cols-2 gap-3 md:gap-8">
               {rest.slice(0, 2).map((img) => (
-                <div key={img.src} className="flex items-center rounded-2xl bg-[#fdf6ec] p-3 md:rounded-3xl md:p-8">
+                <div key={img.src} className="flex items-center">
                   <Reveal className="w-full">
                     <SafeImage
                       src={img.src}
@@ -79,7 +79,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
         {single.map((img) => (
           <li key={img.src}>
             <Reveal>
-              <div className="rounded-3xl bg-[#fdf6ec] p-4 md:p-10">
+              <div>
                 <SafeImage
                   src={img.src}
                   alt={img.alt}
