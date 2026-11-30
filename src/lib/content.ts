@@ -22,7 +22,7 @@ export const hero = {
   titleLine1: "No se trata de encajar en el diseño, sino",
   titleJoin: "de",
   titleBold: "diseñar nuevas formas de encajar",
-  subtitle: "Diseñadora gráfica enfocada en Diseño Editorial y Branding",
+  subtitle: "Diseñadora gráfica enfocada en Diseño\u00A0Editorial y Branding",
 };
 
 export const about = {

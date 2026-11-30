@@ -33,6 +33,11 @@ const stackRotations = [-6, 4, -3, 5, -4, 3];
 const STAGGER = 0.05;
 const SPAN = 0.7;
 
+/** Nombre que se muestra: el título del proyecto en lib/projects.ts (o el texto alternativo si no existe). */
+function projectTitle(p: Project) {
+  return (p.slug && getProjectEntry(p.slug)?.project.title) || p.alt;
+}
+
 function Wrapper({ slug, label, children }: { slug?: string; label: string; children: React.ReactNode }) {
   if (!slug || !getProjectEntry(slug)) return <>{children}</>;
   return (
@@ -69,31 +74,28 @@ function Card({
     (k) =>
       stackRotations[i % 6] + (rotations[i % 6] - stackRotations[i % 6]) * k,
   );
-  const labelOpacity = useTransform(t, [0.85, 1], [0, 1]);
 
   return (
     <motion.li
       style={{ x, y, rotate, zIndex: i }}
       className="relative -ml-[3vw] first:ml-0 hover:!z-50 md:-ml-14"
     >
-      {p.label && (
-        <motion.span
-          style={{ opacity: labelOpacity }}
-          className={cn(
-            "absolute -top-8 z-50 whitespace-nowrap rounded-full px-3 py-0.5 text-xs text-white md:-top-10 md:px-4 md:py-1 md:text-lg",
-            i % 2 === 1 ? "left-6 bg-[#3d5a47]" : "right-2 bg-[#f4a6d7]",
-          )}
-        >
-          {p.label}
-        </motion.span>
-      )}
-
       {/* El hover va en un contenedor interno para no chocar con la animación por scroll */}
       <motion.div
         whileHover={{ y: -16, scale: 1.06 }}
         transition={{ type: "spring", stiffness: 300, damping: 20 }}
-        className="drop-shadow-[0_12px_10px_rgba(0,0,0,0.10)]"
+        className="group/card relative drop-shadow-[0_12px_10px_rgba(0,0,0,0.10)]"
       >
+        {/* Nombre del proyecto: aparece al pasar el mouse (o al enfocar con el teclado) */}
+        <span
+          aria-hidden
+          className={cn(
+            "pointer-events-none absolute -top-11 left-1/2 z-50 -translate-x-1/2 whitespace-nowrap rounded-full px-4 py-1 text-lg text-white opacity-0 transition-opacity duration-200 group-hover/card:opacity-100 group-focus-within/card:opacity-100",
+            i % 2 === 1 ? "bg-[#3d5a47]" : "bg-[#f4a6d7]",
+          )}
+        >
+          {projectTitle(p)}
+        </span>
         {/* Si el proyecto existe en lib/projects.ts, la tarjeta lleva a su página; si no, es solo imagen */}
         <Wrapper slug={p.slug} label={p.alt}>
           <div className="relative aspect-square w-[17.5vw] overflow-hidden rounded-xl md:w-56 md:rounded-[1.75rem]">
@@ -163,16 +165,14 @@ export default function Projects() {
       <ul className="no-scrollbar -mx-2 mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto px-[16vw] pb-10 pt-10 md:hidden">
         {assets.projects.map((p, i) => (
           <li key={p.src} className="relative w-[68vw] max-w-[22rem] shrink-0 snap-center">
-            {p.label && (
-              <span
-                className={cn(
-                  "absolute -top-4 z-10 whitespace-nowrap rounded-full px-3 py-0.5 text-sm text-white",
-                  i % 2 === 1 ? "left-4 bg-[#3d5a47]" : "right-4 bg-[#f4a6d7]",
-                )}
-              >
-                {p.label}
-              </span>
-            )}
+            <span
+              className={cn(
+                "absolute -top-4 z-10 whitespace-nowrap rounded-full px-3 py-0.5 text-sm text-white",
+                i % 2 === 1 ? "left-4 bg-[#3d5a47]" : "right-4 bg-[#f4a6d7]",
+              )}
+            >
+              {projectTitle(p)}
+            </span>
             <div
               className="drop-shadow-[0_12px_10px_rgba(0,0,0,0.12)]"
               style={{ rotate: `${i % 2 === 0 ? -2 : 2}deg` }}
