@@ -173,10 +173,6 @@ export default function Projects() {
             >
               {projectTitle(p)}
             </span>
-              >
-                {projectTitle(p)}
-              </span>
-            )}
             <div
               className="drop-shadow-[0_12px_10px_rgba(0,0,0,0.12)]"
               style={{ rotate: `${i % 2 === 0 ? -2 : 2}deg` }}
