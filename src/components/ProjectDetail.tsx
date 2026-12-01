@@ -1,8 +1,45 @@
-import type { Project } from "@/lib/projects";
+import { getImageSize } from "@/lib/imageSize";
+import type { Project, ProjectImage } from "@/lib/projects";
 import Reveal from "./Reveal";
 import SafeImage from "./SafeImage";
 
 const DEFAULT_ACCENT = "#e84545";
+
+/** Ancho máximo del contenido (px) y de cada imagen cuando van en pareja. */
+const CONTENT_WIDTH = 896;
+const PAIR_WIDTH = 432;
+
+/**
+ * Cuántos píxeles de la imagen original se aceptan por cada píxel de pantalla como mínimo.
+ * 1.5 = una imagen nunca se muestra más ancha que (su ancho real ÷ 1.5), así las pequeñas no se estiran
+ * hasta verse pixeleadas. Sube el número para que las pequeñas se vean aún más chicas pero más nítidas.
+ */
+const MIN_DENSITY = 1.5;
+
+/** Calidad de compresión de las imágenes (1-100). Debe estar en `images.qualities` de next.config.ts. */
+const QUALITY = 90;
+
+function DetailImage({ img, container, priority }: { img: ProjectImage; container: number; priority?: boolean }) {
+  const size = getImageSize(img.src);
+  // Sin tamaño conocido (no es PNG) se deja el ancho completo
+  const maxWidth = size ? Math.min(container, Math.round(size.width / MIN_DENSITY)) : container;
+  const narrow = container === PAIR_WIDTH ? "45vw" : "100vw";
+
+  return (
+    <div className="mx-auto w-full" style={{ maxWidth }}>
+      <SafeImage
+        src={img.src}
+        alt={img.alt}
+        width={size?.width ?? 1600}
+        height={size?.height ?? 1200}
+        quality={QUALITY}
+        priority={priority}
+        sizes={`min(${narrow}, ${maxWidth}px)`}
+        className="h-auto w-full"
+      />
+    </div>
+  );
+}
 
 /**
  * Página de detalle de un proyecto: título, categoría y texto arriba, y las imágenes apiladas debajo.
@@ -39,17 +76,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
         {cover && (
           <li>
             <Reveal>
-              <div>
-                <SafeImage
-                  src={cover.src}
-                  alt={cover.alt}
-                  width={1600}
-                  height={1200}
-                  priority
-                  sizes="(min-width: 896px) 896px, 100vw"
-                  className="h-auto w-full"
-                />
-              </div>
+              <DetailImage img={cover} container={CONTENT_WIDTH} priority />
             </Reveal>
           </li>
         )}
@@ -61,14 +88,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
               {rest.slice(0, 2).map((img) => (
                 <div key={img.src} className="flex items-center">
                   <Reveal className="w-full">
-                    <SafeImage
-                      src={img.src}
-                      alt={img.alt}
-                      width={1000}
-                      height={1000}
-                      sizes="(min-width: 896px) 400px, 45vw"
-                      className="h-auto w-full"
-                    />
+                    <DetailImage img={img} container={PAIR_WIDTH} />
                   </Reveal>
                 </div>
               ))}
@@ -79,16 +99,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
         {single.map((img) => (
           <li key={img.src}>
             <Reveal>
-              <div>
-                <SafeImage
-                  src={img.src}
-                  alt={img.alt}
-                  width={1600}
-                  height={1200}
-                  sizes="(min-width: 896px) 800px, 100vw"
-                  className="h-auto w-full"
-                />
-              </div>
+              <DetailImage img={img} container={CONTENT_WIDTH} />
             </Reveal>
           </li>
         ))}
