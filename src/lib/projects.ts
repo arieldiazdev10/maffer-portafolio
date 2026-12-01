@@ -42,7 +42,7 @@ export const editorial: Project[] = [
     category: "Diseño editorial",
     cover: { src: "/images/editorial/bestiario.png", alt: "Portada del proyecto Pequeños aventureros" },
     gallery: gallery("/images/editorial/bestiario", ["bestiario1.png", "bestiario2.png", "bestiario3.png"], "Bestiario"),
-    accent: "#8a9a4b",
+    accent: "#828c49",
     description: [
       "Pequeños Aventureros es un bestiario infantil que acerca a los niños al mundo animal a través de la ilustración, la narración y el juego. Desarrollé un sistema de cartas ilustradas e intercambiables que permite crear historias y mundos únicos, estimulando la imaginación y curiosidad.",
     ],
@@ -51,7 +51,7 @@ export const editorial: Project[] = [
     id: "cartas",
     title: "Lovy-Dovy",
     category: "Diseño editorial",
-    accent: "#e84545", // color del título en la página de detalle
+    accent: "#d32e6f", // color del título en la página de detalle
     cover: { src: "/images/editorial/cartas.png", alt: "Portada del proyecto Lovy Dovy" },
     gallery: gallery("/images/editorial/cartas", ["cartas1.png", "cartas2.png", "cartas3.png"], "Lovy-Dovy"),
     description: [
@@ -62,7 +62,7 @@ export const editorial: Project[] = [
     id: "tomas",
     title: "Tomás",
     category: "Diseño editorial",
-    accent: "#e84545", // color del título en la página de detalle
+    accent: "#859448", // color del título en la página de detalle
     cover: { src: "/images/editorial/tomas.png", alt: "Portada del proyecto Tomás" },
     gallery: gallery("/images/editorial/tomas", ["tomas1.png", "tomas2.png", "tomas3.png", "tomas4.png"], "Tomás"),
     description: [
@@ -73,7 +73,7 @@ export const editorial: Project[] = [
     id: "revista",
     title: "Gusto a Gusto",
     category: "Diseño editorial",
-    accent: "#e84545", // color del título en la página de detalle
+    accent: "#8c0b0b", // color del título en la página de detalle
     cover: { src: "/images/editorial/revista.png", alt: "Portada del proyecto Gusto a Gusto" },
     gallery: gallery("/images/editorial/revista", ["revista1.png", "revista2.png", "revista3.png"], "Gusto a Gusto"),
     description: [
@@ -86,18 +86,18 @@ export const editorial: Project[] = [
 export const branding: Project[] = [
   {
     id: "epicura",
-    title: "Épicuria",
+    title: "Epicurea",
     category: "Branding",
-    accent: "#e84545", // color del título en la página de detalle
-    cover: { src: "/images/branding/epicura.png", alt: "Portada del proyecto Epicura" },
-    gallery: gallery("/images/branding/epicuria", ["epicuria1.png", "epicuria2.png", "epicuria3.png"], "Épicuria"),
+    accent: "#364736", // color del título en la página de detalle
+    cover: { src: "/images/branding/epicura.png", alt: "Portada del proyecto Epicurea" },
+    gallery: gallery("/images/branding/epicuria", ["epicuria1.png", "epicuria2.png", "epicuria3.png"], "Epicurea"),
     description: ["Este proyecto parte de la idea de convertir la gastronomía en una forma de descubrir el mundo. Esto a través de una propuesta más gourmet, diferentes culturas se encuentran en un mismo espacio para ofrecer una nueva experiencia que va más allá de la comida. La identidad se adapta a diferentes puntos de contacto para construir una experiencia coherente en cada interacción con el público."],
   },
   {
     id: "glossy",
     title: "Glossy Beat",
     category: "Branding",
-    accent: "#e84545", // color del título en la página de detalle
+    accent: "#3255a2", // color del título en la página de detalle
     cover: { src: "/images/branding/glossy.png", alt: "Portada del proyecto Glossy" },
     gallery: gallery("/images/branding/glossy", ["glossy1.png", "glossy2.png", "glossy3.png", "glossy4.png"], "Glossy Beat"),
     description: ["Glossy Beat es una academia de baile urbano. Una marca dirigida a jóvenes que encuentran en la música y la cultura urbana una manera de expresar su identidad, autenticidad y libertad. Un sistema gráfico versátil que se adapta a distintas aplicaciones, desde publicidad y papelería hasta redes sociales y prendas de vestir."],
@@ -106,7 +106,7 @@ export const branding: Project[] = [
     id: "marca",
     title: "Crea tu marca",
     category: "Branding",
-    accent: "#e84545", // color del título en la página de detalle
+    accent: "#e45072", // color del título en la página de detalle
     cover: { src: "/images/branding/marca.png", alt: "Portada del proyecto Crea tu marca" },
     gallery: gallery("/images/branding/marca", ["marca1.png", "marca2.png", "marca3.png"], "Crea tu marca"),
     description: [
@@ -117,7 +117,7 @@ export const branding: Project[] = [
     id: "metztil",
     title: "Metztil",
     category: "Branding",
-    accent: "#e84545", // color del título en la página de detalle
+    accent: "#0455a1", // color del título en la página de detalle
     cover: { src: "/images/branding/metztil.png", alt: "Portada del proyecto Metztil" },
     gallery: gallery("/images/branding/metztil", ["metztil1.png", "metztil2.png", "metztil3.png", "metztil4.png"], "Metztil"),
     description: [
@@ -132,7 +132,7 @@ export const applied: Project[] = [
     id: "arroba",
     title: "Simbolo @",
     category: "Diseño aplicado",
-    accent: "#e84545", // color del título en la página de detalle
+    accent: "#f1882a", // color del título en la página de detalle
     cover: { src: "/images/diseno-aplicado/arroba.png", alt: "Portada del proyecto Arroba" },
     gallery: gallery("/images/diseno-aplicado/arroba", ["arroba1.png", "arroba2.png", "arroba3.png", "arroba4.png"], "Simbolo @"),
     description: [
@@ -143,7 +143,7 @@ export const applied: Project[] = [
     id: "ecolideres",
     title: "Eco Líderes",
     category: "Diseño aplicado",
-    accent: "#e84545", // color del título en la página de detalle
+    accent: "#10542b", // color del título en la página de detalle
     cover: { src: "/images/diseno-aplicado/ecolideres.png", alt: "Portada del proyecto Ecolíderes" },
     gallery: gallery("/images/diseno-aplicado/ecolideres", ["ecolideres1.png", "ecolideres2.png", "ecolideres3.png"], "Eco Líderes"),
     description: [
@@ -154,7 +154,7 @@ export const applied: Project[] = [
     id: "olimpiadas",
     title: "Olimpiadas 2024",
     category: "Diseño aplicado",
-    accent: "#e84545", // color del título en la página de detalle
+    accent: "#356ec9", // color del título en la página de detalle
     cover: { src: "/images/diseno-aplicado/olimpiadas.png", alt: "Portada del proyecto Olimpiadas" },
     gallery: gallery("/images/diseno-aplicado/olimpiadas", ["olimpiadas1.png", "olimpiadas2.png", "olimpiadas3.png", "olimpiadas4.png", "olimpiadas5.png"], "Olimpiadas"),
     description: [
@@ -174,13 +174,13 @@ export const applied: Project[] = [
   },
   {
     id: "vino",
-    title: "Vino",
+    title: "Grand Vin de Lafite",
     category: "Diseño aplicado",
-    accent: "#e84545", // color del título en la página de detalle
-    cover: { src: "/images/diseno-aplicado/vino.png", alt: "Portada del proyecto Vino" },
-    gallery: gallery("/images/diseno-aplicado/vino", ["vino1.png", "vino2.png", "vino3.png", "vino4.png"], "Vino"),
+    accent: "#19367d", // color del título en la página de detalle
+    cover: { src: "/images/diseno-aplicado/vino.png", alt: "Portada del proyecto Grand Vin de Lafite" },
+    gallery: gallery("/images/diseno-aplicado/vino", ["vino1.png", "vino2.png", "vino3.png", "vino4.png"], "Grand Vin de Lafite"),
     description: [
-      "¡Algo extraordinario está por venir!",
+      "Propuesta de diseño de empaque para Grand Vin de Lafite, inspirada en la cerámica tradicional de Talavera de Puebla, México. Desarrollé un concepto gráfico que reinterpreta sus motivos florales y ornamentales en un empaque cilíndrico, fusionando la riqueza artesanal mexicana con la elegancia de un producto francés.",
     ],
   },
 ];
