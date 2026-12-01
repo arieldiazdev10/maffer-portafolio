@@ -33,6 +33,9 @@ const stackRotations = [-6, 4, -3, 5, -4, 3];
 const STAGGER = 0.05;
 const SPAN = 0.7;
 
+/** Fondo del nombre si un proyecto no define `color` en assets.ts. */
+const DEFAULT_LABEL_COLOR = "#3d5a47";
+
 /** Nombre que se muestra: el título del proyecto en lib/projects.ts (o el texto alternativo si no existe). */
 function projectTitle(p: Project) {
   return (p.slug && getProjectEntry(p.slug)?.project.title) || p.alt;
@@ -89,10 +92,8 @@ function Card({
         {/* Nombre del proyecto: aparece al pasar el mouse (o al enfocar con el teclado) */}
         <span
           aria-hidden
-          className={cn(
-            "pointer-events-none absolute -top-11 left-1/2 z-50 -translate-x-1/2 whitespace-nowrap rounded-full px-4 py-1 text-lg text-white opacity-0 transition-opacity duration-200 group-hover/card:opacity-100 group-focus-within/card:opacity-100",
-            i % 2 === 1 ? "bg-[#3d5a47]" : "bg-[#f4a6d7]",
-          )}
+          className="pointer-events-none absolute -top-11 left-1/2 z-50 -translate-x-1/2 whitespace-nowrap rounded-full px-4 py-1 text-lg text-white opacity-0 transition-opacity duration-200 group-hover/card:opacity-100 group-focus-within/card:opacity-100"
+          style={{ backgroundColor: p.color ?? DEFAULT_LABEL_COLOR }}
         >
           {projectTitle(p)}
         </span>
@@ -168,8 +169,9 @@ export default function Projects() {
             <span
               className={cn(
                 "absolute -top-4 z-10 whitespace-nowrap rounded-full px-3 py-0.5 text-sm text-white",
-                i % 2 === 1 ? "left-4 bg-[#3d5a47]" : "right-4 bg-[#f4a6d7]",
+                i % 2 === 1 ? "left-4" : "right-4",
               )}
+              style={{ backgroundColor: p.color ?? DEFAULT_LABEL_COLOR }}
             >
               {projectTitle(p)}
             </span>

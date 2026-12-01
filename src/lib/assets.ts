@@ -26,13 +26,13 @@ export const assets = {
     height: 760, // alto real de tu imagen (px)
   },
 
-  // Abanico de la página principal. `slug` es el id del proyecto en lib/projects.ts: al hacer clic lleva a su página.
+  // Abanico de la página principal. `color` es el fondo del nombre que aparece al pasar el mouse. `slug` es el id del proyecto en lib/projects.ts: al hacer clic lleva a su página.
   projects: [
-    { src: "/images/proyectos/metzin.png", alt: "Proyecto Metzin", slug: "metztil" },
-    { src: "/images/proyectos/epicuria.png", alt: "Proyecto Epicuria", slug: "epicura" },
-    { src: "/images/proyectos/aventureros.png", alt: "Proyecto Pequeños aventureros", slug: "bestiario" },
-    { src: "/images/proyectos/mono-rosa.png", alt: "Proyecto del moño rosa", slug: "cartas" },
-    { src: "/images/proyectos/lideres.png", alt: "Proyecto Líderes", slug: "ecolideres" },
-    { src: "/images/proyectos/arroba.png", alt: "Proyecto arroba", slug: "arroba" },
-  ] as { src: string; alt: string; slug?: string }[],
+    { src: "/images/proyectos/metzin.png", alt: "Proyecto Metzin", slug: "metztil", color: "#0455a1" },
+    { src: "/images/proyectos/epicuria.png", alt: "Proyecto Epicuria", slug: "epicura", color: "#364736" },
+    { src: "/images/proyectos/aventureros.png", alt: "Proyecto Pequeños aventureros", slug: "bestiario", color: "#828c49" },
+    { src: "/images/proyectos/mono-rosa.png", alt: "Proyecto del moño rosa", slug: "cartas", color: "#d32e6f" },
+    { src: "/images/proyectos/lideres.png", alt: "Proyecto Líderes", slug: "ecolideres", color: "#10542b" },
+    { src: "/images/proyectos/arroba.png", alt: "Proyecto arroba", slug: "arroba", color: "#f1882a" },
+  ] as { src: string; alt: string; slug?: string; color?: string }[],
 };
