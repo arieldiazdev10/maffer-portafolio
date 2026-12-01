@@ -5,6 +5,8 @@
  *  - cover: la imagen que aparece en el carrusel
  *  - gallery: las imágenes de la página de detalle, de arriba abajo (la primera va grande; puede haber las que quieras).
  *    Si son 4 o 5 imágenes, la 2 y la 3 van una junto a la otra; en cualquier otro caso, cada una va sola.
+ *  - pairStart (opcional): posición (desde 0) de la primera imagen de la pareja, para cambiar la regla anterior.
+ *  - wideText (opcional): true para que la descripción use todo el ancho de las imágenes (útil con textos largos).
  *  - title / category / description: los textos de la página de detalle (description = un párrafo por elemento)
  *  - accent: color del título (y de la categoría) en la página de detalle, ej. "#e84545"
  *
@@ -22,6 +24,10 @@ export type Project = {
   cover: ProjectImage;
   gallery: ProjectImage[];
   description: string[];
+  /** Posición (desde 0) de la primera de las dos imágenes que van juntas. Por defecto, 1 si hay 4 o 5 imágenes. */
+  pairStart?: number;
+  /** La descripción ocupa todo el ancho de las imágenes (para textos largos). */
+  wideText?: boolean;
   /** Color del título en la página de detalle (por defecto, el rojo de la marca). */
   accent?: string;
 };
@@ -71,6 +77,7 @@ export const editorial: Project[] = [
   },
   {
     id: "revista",
+    wideText: true, // descripción a todo el ancho de las imágenes
     title: "Gusto a Gusto",
     category: "Diseño editorial",
     accent: "#8c0b0b", // color del título en la página de detalle
@@ -86,6 +93,7 @@ export const editorial: Project[] = [
 export const branding: Project[] = [
   {
     id: "epicura",
+    wideText: true, // descripción a todo el ancho de las imágenes
     title: "Epicurea",
     category: "Branding",
     accent: "#364736", // color del título en la página de detalle
@@ -99,11 +107,14 @@ export const branding: Project[] = [
     category: "Branding",
     accent: "#3255a2", // color del título en la página de detalle
     cover: { src: "/images/branding/glossy.png", alt: "Portada del proyecto Glossy" },
-    gallery: gallery("/images/branding/glossy", ["glossy1.png", "glossy2.png", "glossy3.png", "glossy4.png"], "Glossy Beat"),
+    // Orden del diseño: primero la pareja (glossy3 y glossy4), luego glossy2 y al final glossy1
+    gallery: gallery("/images/branding/glossy", ["glossy3.png", "glossy4.png", "glossy2.png", "glossy1.png"], "Glossy Beat"),
+    pairStart: 0,
     description: ["Glossy Beat es una academia de baile urbano. Una marca dirigida a jóvenes que encuentran en la música y la cultura urbana una manera de expresar su identidad, autenticidad y libertad. Un sistema gráfico versátil que se adapta a distintas aplicaciones, desde publicidad y papelería hasta redes sociales y prendas de vestir."],
   },
   {
     id: "marca",
+    wideText: true, // descripción a todo el ancho de las imágenes
     title: "Crea tu marca",
     category: "Branding",
     accent: "#e45072", // color del título en la página de detalle
