@@ -162,17 +162,6 @@ export const applied: Project[] = [
     ],
   },
   {
-    id: "swarovski",
-    title: "Swarovski",
-    category: "Diseño aplicado",
-    accent: "#e84545", // color del título en la página de detalle
-    cover: { src: "/images/diseno-aplicado/swarovski.png", alt: "Portada del proyecto Swarovski" },
-    gallery: gallery("/images", ["coming-soon.png"], "Swarovski"),
-    description: [
-      "¡Algo extraordinario está por venir!",
-    ],
-  },
-  {
     id: "vino",
     title: "Grand Vin de Lafite",
     category: "Diseño aplicado",
