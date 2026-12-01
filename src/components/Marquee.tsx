@@ -69,7 +69,11 @@ export default function Marquee({
               sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 72vw"
               className="object-cover"
             />
-            <span className="absolute inset-0 flex items-center justify-center bg-[#2c3b2c]/75 p-4 text-center text-xl font-semibold text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 md:text-3xl">
+            <span
+              className="absolute inset-0 flex items-center justify-center p-4 text-center text-xl font-semibold text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 md:text-3xl"
+              // Mismo color que el título del proyecto (accent en lib/projects.ts), con 75% de opacidad
+              style={{ backgroundColor: `color-mix(in srgb, ${item.accent ?? "#e84545"} 75%, transparent)` }}
+            >
               {item.title}
             </span>
           </Link>
