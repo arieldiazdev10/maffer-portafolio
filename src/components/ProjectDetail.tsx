@@ -1,4 +1,5 @@
 import type { Project } from "@/lib/projects";
+import { noOrphan } from "@/lib/utils";
 import Reveal from "./Reveal";
 import SafeImage from "./SafeImage";
 
@@ -30,7 +31,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
         </p>
         <div className="mt-6 space-y-3 text-pretty text-sm font-light leading-relaxed md:mt-8 md:text-base">
           {project.description.map((paragraph, i) => (
-            <p key={i}>{paragraph}</p>
+            <p key={i}>{noOrphan(paragraph)}</p>
           ))}
         </div>
       </Reveal>
